@@ -1,0 +1,6 @@
+# User-specific knowledge — starts from .example.md templates
+# Only the example templates are committed to the repo
+knowledge/preferences.md
+knowledge/environment.md
+knowledge/solutions.md
+knowledge/records/*.md
