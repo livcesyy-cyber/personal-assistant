@@ -65,6 +65,28 @@ Read `skills/personal-assistant/knowledge/preferences.md` if it exists.
 - **记录按需加载**：只在用户提到过去的问题时才读
 - **不批量预加载**：无论知识库多大，始终保持轻量
 
+## 会话结束 Hook（可选）
+
+默认情况下，Post-Session Checklist 只在自然结束对话时执行。如果希望即使直接关闭也能触发，在项目的 `.claude/settings.local.json` 中添加：
+
+```json
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[personal-assistant] Post-Session Checklist: 1. Corrections? → update preferences.md  2. Problem solved? → solutions.md + records/  3. Pattern repeated? → preferences.md  4. Temp files? → clean up'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## 目录结构
 
 ```

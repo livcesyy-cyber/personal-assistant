@@ -65,6 +65,28 @@ On first install, the assistant starts with neutral defaults from `.example.md` 
 - **Records load on demand**: only when the user references a past problem
 - **No bulk preloading**: stays lean regardless of knowledge base size
 
+## Session End Hook (optional)
+
+By default, the Post-Session Checklist only runs if you end the conversation naturally. To guarantee it fires even when you close abruptly, add this to your project's `.claude/settings.local.json`:
+
+```json
+{
+  "hooks": {
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[personal-assistant] Post-Session Checklist: 1. Corrections? → update preferences.md  2. Problem solved? → solutions.md + records/  3. Pattern repeated? → preferences.md  4. Temp files? → clean up'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Structure
 
 ```
