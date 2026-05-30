@@ -43,7 +43,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/<your-username>/personal-assistant.git ~/.claude/skills/personal-assistant
+git clone https://github.com/livcesyy-cyber/personal-assistant.git ~/.claude/skills/personal-assistant
 ```
 
 在 `~/.claude/CLAUDE.md` 中添加（以**英文**写入，Claude 直接读取该文件作为指令）：
@@ -108,6 +108,17 @@ personal-assistant/
 ## 致谢
 
 受 **learn-me** 和 **tonic-self-learn** 启发——它们是 Claude Code 自学习技能的早期探索，证明了这条路可行。
+
+## 语言
+
+架构上是语言无关的——模板、渐进加载、触发词匹配在任何语言下都能工作。但实际上，开发是**中文优先**的：
+
+- 触发词和纠正信号在真实中文对话中打磨过
+- 英文触发词是翻译过去的，尚未在日常使用中验证
+- 所有知识记录用中文编写
+- 文档双语（EN / 中文）
+
+如果你主要用英文使用 Claude Code，这个技能也能工作——但你可能需要调整触发词表来匹配你自然表达回忆的方式。
 
 ## 要求
 

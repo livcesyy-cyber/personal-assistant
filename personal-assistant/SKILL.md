@@ -26,6 +26,7 @@ This ensures the skill is functional on first run without manual setup.
 | Session start | Read `preferences.md` only |
 | User says "上次" / "之前" / "remember" / "again" / "还是" | Read `solutions.md` → scan record slugs |
 | User mentions a known keyword (Bluetooth, registry, shell, audio) | Search `solutions.md` for match → read relevant `records/*.md` |
+| User asks to verify/check/confirm (检查 / 验证 / 确认 / verify / check) | Search `solutions.md` for related records first, then execute |
 | User asks "what do you know about me" | Read all knowledge files, summarize |
 | Unknown topic | Don't preload — stay lean |
 

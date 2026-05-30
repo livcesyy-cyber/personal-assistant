@@ -43,7 +43,7 @@ This is my first open source project. It's designed to learn continuously — wh
 ## Install
 
 ```bash
-git clone https://github.com/<your-username>/personal-assistant.git ~/.claude/skills/personal-assistant
+git clone https://github.com/livcesyy-cyber/personal-assistant.git ~/.claude/skills/personal-assistant
 ```
 
 Add to `~/.claude/CLAUDE.md`:
@@ -107,6 +107,17 @@ Memory stores the *what*. Personal-assistant handles the *how*.
 ## Acknowledgments
 
 Inspired by **learn-me** and **tonic-self-learn** — early explorations in self-learning Claude Code skills that proved the concept.
+
+## Language
+
+Architecturally language-agnostic — templates, progressive loading, and trigger-word matching work in any language. In practice, development has been **Chinese-first**:
+
+- Trigger words and correction signals are battle-tested in real Chinese conversations
+- English trigger words are translated equivalents, not yet validated in daily use
+- All knowledge records are written in Chinese
+- Documentation is bilingual (EN / 中文)
+
+If you use Claude Code primarily in English, the skill will work — but you may want to tune the trigger-word table to match how you naturally ask for recall.
 
 ## Requirements
 
