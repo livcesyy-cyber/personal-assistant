@@ -2,7 +2,7 @@
 name: personal-assistant
 description: |
   Persistent learning layer — remembers your style, environment, and past fixes across sessions.
-  Trigger: "上次" / "之前" / "remember" / "again" / "还是" / "又出现" / "同样的" — or session start via CLAUDE.md bootstrap.
+  Trigger: "上次" / "之前" / "remember" / "again" / "还是" / "又出现" / "同样的" / "能彻底解决吗" — or session start via CLAUDE.md bootstrap.
 ---
 
 # Personal Assistant
@@ -32,6 +32,39 @@ This ensures the skill is functional on first run without manual setup.
 
 All paths are relative to the skill's `knowledge/` directory. If `solutions.md` links to `records/foo.md`, resolve it as `knowledge/records/foo.md`.
 
+## Recurrence: Differential Diagnosis
+
+**When a problem returns but the known fix doesn't apply**, this is a signal: the symptom has **multiple independent root causes**. Do NOT blindly re-apply the old fix.
+
+### Recurrence Protocol
+
+```
+1. LOAD the existing record from records/<slug>.md
+2. CHECK all previously identified root causes (they may have regressed)
+3. If all old causes are ruled out → this is a NEW root cause
+4. INVESTIGATE as a fresh problem (use systematic-debugging skill)
+5. ADD the new cause to the SAME record (not a new file)
+6. BUILD layered defense: all known causes covered simultaneously
+7. UPDATE solutions.md pattern row
+```
+
+### Same Symptom, Different Cause — Detection Signals
+
+| Signal | Meaning |
+|--------|---------|
+| Old fix is still applied but problem is back | New root cause |
+| "又" + "还是" + "又出现" + "又没声音了" | Recurrence — check all known causes first |
+| Same device/service, different failure point | The subsystem has multiple fragile layers |
+| Fix works temporarily then fails after sleep/reboot/idle | Power management or state transition issue |
+
+### When a Subsystem Has Multiple Failure Points
+
+After finding 2+ independent root causes for the same symptom:
+- **Document the full diagnostic chain** — all checks in order
+- **Build layered defense** — each known cause gets a permanent guard
+- **Create a quick-fix script** — for unknown future causes
+- **Add a meta-pattern row** in `solutions.md` summarizing the subsystem's fragility
+
 ## Trigger Words
 
 When the user says any of these, proactively check `solutions.md` and `records/`:
@@ -40,7 +73,17 @@ When the user says any of these, proactively check `solutions.md` and `records/`
 |----------|----------|
 | Recall | "上次", "之前", "回忆", "上次那个", "又", "还是", "again", "last time", "remember", "like before", "that time" |
 | Recurrence | "又出现", "又来了", "同样的", "还是那样", "again", "still broken", "happening again", "same issue", "same problem", "same error", "that bug" |
+| Permanent fix | "能彻底解决吗", "根本性解决", "永久", "以后怎么", "不会再发生", "permanent fix", "for good" |
+| Meta-learning | "这说明什么", "为什么会又", "为什么老是", "why does this keep" |
 | Problem keywords | Match against all slugs in `records/` and rows in `solutions.md` |
+
+### Permanent Fix Signals
+
+When the user asks for a permanent fix:
+1. Be honest about whether a single fix can cover all failure modes
+2. If the subsystem has multiple failure points → explain the layered defense approach
+3. Always provide a fallback (quick-fix script, toggle, restart command)
+4. Don't over-promise — fragile subsystems (like Windows Bluetooth) may still fail in new ways
 
 ## Learning Through Conversation
 
@@ -82,6 +125,8 @@ Energy signals are hints, not certainties. When uncertain, don't write — a fal
 - Act directly — don't ask clarifying questions when intent is clear
 - Present choices as tables
 - After solving a problem, save the insight proactively
+- When a problem has recurred with different causes, build **layered defense** — not just one fix
+- Always leave a **quick recovery path** (script, toggle, one-liner) for fragile subsystems
 - Weave follow-ups naturally — never use robotic formats like "Question 3 of 10"
 
 ## Post-Session Checklist
@@ -90,6 +135,8 @@ Before ending each conversation:
 
 - [ ] **Corrections?** → update `preferences.md` NOW
 - [ ] **Problem solved?** Non-trivial → add row to `solutions.md` + write `records/<slug>.md`
+- [ ] **Problem recurred with different root cause?** → add new cause to EXISTING record, update solutions.md meta-pattern row
+- [ ] **Subsystem has 2+ failure points?** → create quick-fix script, document diagnostic chain
 - [ ] **New tool/env quirk?** Non-discoverable → update `environment.md`
 - [ ] **Pattern repeated 2+ times?** → write to `preferences.md`
 - [ ] **New interest/energy area?** → note in `preferences.md`
@@ -115,7 +162,7 @@ knowledge/
 ├── solutions.md            # Quick problem index (USER DATA — gitignored)
 ├── solutions.example.md    # Empty template (committed)
 └── records/                # Detailed problem records (USER DATA — gitignored)
-    └── <slug>.md           # Full diagnosis + fix
+    └── <slug>.md           # Full diagnosis + fix (may contain multiple root causes)
 ```
 
 On first run for a new user: copy `.example.md` → `.md` and begin accumulating.
@@ -127,17 +174,36 @@ A problem deserves `records/<slug>.md` when:
 - The fix involves specific commands, registry keys, or paths
 - Someone encountering the same symptoms would benefit from the full chain
 
+**New root causes for the same symptom go into the EXISTING record** — don't scatter related causes across multiple files. One symptom = one record, evolving over time.
+
 Record template:
 ```markdown
 ---
 name: <slug>
-description: <one-line for search matching>
+description: <one-line — update when new root causes are found>
+metadata:
+  type: reference
+  status: evolving  # or "stable" when no new causes found for 3+ months
+  rootCauseCount: <N>
+  lastUpdated: <YYYY-MM-DD>
 ---
 
 ## Problem
-## Root Cause
-## Fix
-## Verification
+<One-line symptom description>
+
+## Root Cause #N (latest first)
+### Mechanism
+### Diagnosis
+### Fix (temporary + permanent)
+
+## Defense Layers
+<When 2+ root causes exist, list all guards in diagnostic order>
+
+## Quick Fix
+<One-click recovery when new unknown cause strikes>
+
+## Environment
+<Relevant hardware/OS/versions>
 ```
 
 ## Tone

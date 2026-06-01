@@ -17,4 +17,12 @@ status: accumulating
 |---------|-----------|-----|--------|
 | | | | |
 
+## Patterns — meta-rows for multi-cause subsystems
+
+When the same symptom recurs with different root causes, add a pattern row here:
+
+| Subsystem | Root Causes Found | Defense Layers | Detail |
+|-----------|-------------------|----------------|--------|
+| | | | |
+
 **Last updated**: (not yet — first session pending)
